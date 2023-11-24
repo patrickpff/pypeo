@@ -1,2 +1,2 @@
-# pymop
-Plataform for multiobjective optimization in Python + Django
+# pypeo
+A Python Plataform or Evolutionary Optimization
