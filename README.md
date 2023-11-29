@@ -1,2 +1,2 @@
 # pypeo
-A Python Plataform or Evolutionary Optimization
+A Python Plataform for Evolutionary Optimization
