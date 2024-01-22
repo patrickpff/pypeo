@@ -1,0 +1,14 @@
+{
+  "NSGA-II": {
+    "main_location": "nsga-ii/main.py",
+    "params": {
+      "epochs": 100
+    }
+  },
+  "MOEA-D": {
+    "main_location": "moea-d/main.py",
+    "params": {
+      "epochs": 100
+    }
+  }
+}
