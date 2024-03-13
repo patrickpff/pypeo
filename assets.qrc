@@ -1,0 +1,7 @@
+// ---assets.qrc----
+<RCC>
+    <qresource prefix="/assets">
+         <file alias="qmldir">assets/qmldir</file>
+         <file alias="Style.qml">assets/Style.qml</file>
+    </qresource>
+</RCC>
