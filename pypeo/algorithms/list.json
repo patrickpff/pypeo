@@ -1,7 +1,6 @@
 {
-  "algorithms": [
-    {
-      "name": "NSGA-II",
+  "algorithms": {
+    "NSGA-II": {
       "module": "nsga_ii.main",
       "description": "Non-dominated Sorting Genetic Algorithm II",
 
@@ -24,8 +23,7 @@
       }
     },
 
-    {
-      "name": "MOEA/D",
+    "MOEA/D": {
       "module": "moea_d.main",
       "description": "Multiobjective Evolutionary Algorithm based on Decomposition",
 
@@ -46,8 +44,7 @@
       }
     },
 
-    {
-      "name": "MOEA/D-DE",
+    "MOEA/D-DE": {
       "module": "moea_d_de.main",
       "description": "MOEA/D enhanced with Differential Evolution operators",
 
@@ -70,8 +67,7 @@
       }
     },
 
-    {
-      "name": "KDT-MOEA",
+    "KDT-MOEA": {
       "module": "kdt_moea.main",
       "description": "K-d Tree based Multiobjective Evolutionary Algorithm",
 
@@ -92,8 +88,7 @@
       }
     },
 
-    {
-      "name": "OptBees",
+    "OptBees": {
       "module": "optbees.main",
       "description": "Bee-inspired algorithm for optimization and classification rule mining",
 
@@ -116,5 +111,5 @@
         "limit": 50
       }
     }
-  ]
+  }
 }
