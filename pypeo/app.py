@@ -10,7 +10,7 @@ def main():
     engine = QQmlApplicationEngine()
 
     bridge = Bridge()
-    engine.rootContext().setContextProperty("Bridge", bridge)
+    engine.rootContext().setContextProperty("bridge", bridge)
     
     # Load the main QML file
     engine.load("pypeo/ui/main.qml")

@@ -1,43 +1,105 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
+
+import "."
 
 ApplicationWindow {
     id: window
-    width: 800
-    height: 500
+    width: 1400
+    height: 900
     visible: true
-    title: "Pypeo Framework"
+    title: "Pypeo - Python Plataform for Evolutionary Optimization"
 
-    Column {
-        anchors.centerIn: parent
-        spacing: 20
+    // Bridge to Python (injetado após o QML carregar)
+    // property var bridge: null
 
-        Text {
-            text: "Select an Algorithm"
-            font.pixelSize: 24
-            horizontalAlignment: Text.AlignHCenter
+    // Data loaded from Python
+    property var algorithms: []
+    property var problems: []
+
+    Component.onCompleted: {
+        if (bridge) {
+            console.log("Bridge detected. Loading data...")
+            algorithms = bridge.getAlgorithms()
+            problems = bridge.getProblems()
+            json.dumps(algorithms)
+        } else {
+            console.error("Bridge is NULL at startup!")
+        }
+    }
+
+    // Lateral menu drawer
+    Drawer {
+        id: sidebar
+        width: parent.width * 0.22
+        height: parent.height
+
+        AlgorithmList {
+            width: parent.width
+            algorithms: window.algorithms
+            onAlgorithmSelected: queue.addExecution(algorithmName)
+        }
+    }
+
+    // Button to open/close drawer
+    ToolButton {
+        id: toggleButton
+        icon.name: "menu"
+        anchors.left: parent.left
+        anchors.top: parent.top
+        text: "≡"
+        onClicked: sidebar.opened ? sidebar.close() : sidebar.open()
+        z: 10
+    }
+
+    // Main content area
+    RowLayout {
+        anchors.fill: parent
+        anchors.topMargin: 40
+
+        // Column 1 - placeholder
+        Rectangle {
+            width: 0
+            height: parent.height
+            color: "transparent"
         }
 
-        ComboBox {
-            id: algorithmSelector
-            width: 300
+        // Column 2 - Execution queue
+        ExecutionQueue {
+            id: queue
+            Layout.fillWidth: true
+            Layout.preferredWidth: parent.width * 0.55
+            Layout.fillHeight: true
+
+            problems: window.problems
         }
 
-        Button {
-            text: "Load Algorithms"
-            width: 300
+        // Column 3 - Charts
+        Rectangle {
+            Layout.preferredWidth: parent.width * 0.23
+            Layout.fillHeight: true
+            color: "#f4f4f4"
 
-            onClicked: {
-                Bridge.loadAlgorithms()
+            Text {
+                anchors.centerIn: parent
+                text: "Charts will appear here"
+                color: "#666"
             }
         }
     }
 
-    Connections {
-        target: Bridge
+    // Footer
+    Rectangle {
+        anchors.bottom: parent.bottom
+        width: parent.width
+        height: 30
+        color: "#222"
 
-        function onAlgorithmsLoaded(list) {
-            algorithmSelector.model = list
+        Text {
+            anchors.centerIn: parent
+            text: "Ready"
+            color: "white"
         }
     }
 }
