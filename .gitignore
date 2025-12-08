@@ -1,12 +1,98 @@
-# Ignore results folder
-/results
-/results/*
+# ============================
+#   Python
+# ============================
+__pycache__/
+*.py[cod]
+*$py.class
 
-# Environments
-.env
-.venv
-env/
+# Virtual environment
+.venv/
 venv/
-ENV/
-env.bak/
-venv.bak/
+env/
+
+# Distribuições / pacotes
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Logs e saídas temporárias
+*.log
+logs/
+output/
+results/
+tmp/
+temp/
+
+# Arquivos de cache
+.cache/
+.python-version
+
+# ============================
+#   IDEs
+# ============================
+
+# VSCode
+.vscode/
+
+# PyCharm / IntelliJ IDEA
+.idea/
+*.iml
+
+# ============================
+#   Qt / PySide / QML
+# ============================
+# Arquivos compilados do Qt
+*.qmlc
+*.jsc
+*.qrc.dep
+
+# Pasta de build do Qt Designer
+qt-build/
+
+# QtCreator
+*.pro.user
+*.pro.user.*
+*.qbs.user
+*.qbs.user.*
+*.qtcreator.*
+*.qmlproject.user
+*.qmlproject.user.*
+
+# ============================
+#   Arquivos de projeto
+# ============================
+# Arquivos de configuração local
+config.local.json
+
+# Arquivos que podem ser gerados futuramente
+*.sqlite3
+*.db
+
+# ============================
+#   Ferramentas de build nativas
+# ============================
+
+# PyInstaller
+*.spec
+
+# Nuitka
+__nuitka_build/
+
+# Cython
+cython_debug/
+
+# ============================
+#   Outros
+# ============================
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Dados sensíveis e credenciais (caso existam)
+*.secret
+*.key
+*.pem
+.env
