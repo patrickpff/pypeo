@@ -1,0 +1,23 @@
+{
+    "name": "NSGA-II",
+    "module": "nsga_ii.main",
+    "description": "Non-dominated Sorting Genetic Algorithm II",
+
+    "publication": {
+      "title": "A Fast and Elitist Multiobjective Genetic Algorithm: NSGA-II",
+      "authors": ["K. Deb", "A. Pratap", "S. Agarwal", "T. Meyarivan"],
+      "year": 2002,
+      "journal": "IEEE Transactions on Evolutionary Computation",
+      "doi": "10.1109/4235.996017",
+      "link": "https://ieeexplore.ieee.org/document/996017"
+    },
+
+    "supports_gpu": true,
+
+    "default_params": {
+      "population_size": 100,
+      "generations": 200,
+      "crossover_prob": 0.9,
+      "mutation_prob": 0.1
+    }
+}

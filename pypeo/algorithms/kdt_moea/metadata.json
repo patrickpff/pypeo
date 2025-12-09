@@ -1,0 +1,21 @@
+{
+    "name": "KDT-MOEA",
+    "module": "kdt_moea.main",
+    "description": "K-d Tree based Multiobjective Evolutionary Algorithm",
+
+    "publication": {
+      "title": "K-d Tree Based Multi-objective Evolutionary Algorithm",
+      "authors": ["J. Yang", "Y. Jin", "B. Sendhoff"],
+      "year": 2011,
+      "journal": "2011 IEEE Congress on Evolutionary Computation",
+      "doi": "10.1109/CEC.2011.5949673",
+      "link": "https://ieeexplore.ieee.org/document/5949673"
+    },
+
+    "supports_gpu": false,
+
+    "default_params": {
+      "population_size": 150,
+      "generations": 200
+    }
+}

@@ -3,7 +3,7 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
 ColumnLayout {
-    id: root
+    id: algorithmList
     spacing: 12
     anchors.fill: parent
     anchors.margins: 16
@@ -11,6 +11,15 @@ ColumnLayout {
     property var algorithms: []
 
     signal algorithmSelected(string algorithmName)
+
+    Component.onCompleted: {
+        if (bridge) {
+            console.log("Bridge detected at AlgorithmList. Loading data...")
+            algorithms = bridge.getAlgorithms()
+        } else {
+            console.error("Bridge is NULL at AlgorithmList startup!")
+        }
+    }
 
     // Section title
     Text {

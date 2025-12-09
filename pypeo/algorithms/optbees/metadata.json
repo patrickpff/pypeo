@@ -1,0 +1,24 @@
+{
+    "name": "OptBees",
+    "module": "optbees.main",
+    "description": "Bee-inspired algorithm for optimization and classification rule mining",
+
+    "publication": {
+      "title": "OptBees — A Bee-inspired Algorithm for Optimization",
+      "authors": ["R. D. Maia", "L. N. de Castro", "W. M. Caminhas"],
+      "year": 2010,
+      "journal": "Proceedings of the 2010 International Conference on Swarm Intelligence",
+      "doi": null,
+      "link": "https://scholarscommons.fgcu.edu/esploro/outputs/conferenceProceeding/99383963936706570"
+    },
+
+    "supports_gpu": true,
+
+    "default_params": {
+      "population_size": 80,
+      "generations": 150,
+      "num_bees": 40,
+      "num_scouts": 10,
+      "limit": 50
+    }
+}

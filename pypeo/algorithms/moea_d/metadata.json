@@ -1,0 +1,21 @@
+{
+    "name": "MOEA/D",
+    "module": "moea_d.main",
+    "description": "Multiobjective Evolutionary Algorithm based on Decomposition",
+
+    "publication": {
+        "title": "MOEA/D: A Multiobjective Evolutionary Algorithm Based on Decomposition",
+        "authors": ["Q. Zhang", "H. Li"],
+        "year": 2007,
+        "journal": "IEEE Transactions on Evolutionary Computation",
+        "doi": "10.1109/TEVC.2007.892759",
+        "link": "https://ieeexplore.ieee.org/document/4358754"
+    },
+
+    "supports_gpu": false,
+
+    "default_params": {
+        "population_size": 200,
+        "generations": 250
+    }
+}

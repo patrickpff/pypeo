@@ -10,16 +10,23 @@ def load_algorithm_list():
     
     Returns a dictionary mapping algorithm names to their metadata.
     """
-    if not LIST_PATH.exists():
-        raise FileNotFoundError(f"Algorithm list file not found at {LIST_PATH}")
-    
-    with open(LIST_PATH, 'r', encoding="utf-8") as f:
-        data = json.load(f)
+    algorithms = []
+    algorithms_path = Path(__file__).parent.parent / "algorithms"
 
-    if 'algorithms' not in data or not isinstance(data['algorithms'], dict):
-        raise ValueError("Invalid format in algorithm list JSON file.")
+    for algo_dir in algorithms_path.iterdir():
+        if algo_dir.is_dir() and not algo_dir.name.startswith("_"):
+            metadata_file = algo_dir / "metadata.json"
+            if metadata_file.exists():
+                try:
+                    with open(metadata_file, 'r', encoding="utf-8") as f:
+                        algo_info = json.load(f)
+                        algorithms.append((algo_dir.name, algo_info))
+                except json.JSONDecodeError:
+                    print(f"Warning: Could not decode JSON in {metadata_file}. Skipping.")
+            else:
+                print(f"Warning: No metadata.json found in {algo_dir}. Skipping.")
     
-    return data['algorithms']
+    return dict(algorithms)
 
 
 def load_algorithm(name: str):

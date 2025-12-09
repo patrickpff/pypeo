@@ -1,0 +1,23 @@
+{
+    "name": "MOEA/D-DE",
+    "module": "moea_d_de.main",
+    "description": "MOEA/D enhanced with Differential Evolution operators",
+
+    "publication": {
+      "title": "Multiobjective Optimization Problems With Complicated Pareto Sets, MOEA/D and MOEA/D-DE",
+      "authors": ["H. Li", "Q. Zhang"],
+      "year": 2009,
+      "journal": "IEEE Transactions on Evolutionary Computation",
+      "doi": "10.1109/TEVC.2008.925798",
+      "link": "https://ieeexplore.ieee.org/document/4666486"
+    },
+
+    "supports_gpu": false,
+
+    "default_params": {
+      "population_size": 200,
+      "generations": 250,
+      "de_f": 0.5,
+      "de_cr": 0.9
+    }
+}
