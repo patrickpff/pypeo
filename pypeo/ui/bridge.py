@@ -1,6 +1,7 @@
 from PySide6.QtCore import QObject, Signal, Slot
 from pypeo.core.algorithms_loader import load_algorithm_list
 from pypeo.core.problems_loader import load_problem_list
+import json
 
 class Bridge(QObject):
     """
@@ -21,6 +22,8 @@ class Bridge(QObject):
         try:
             self.algorithms = load_algorithm_list()
             self.algorithms_loaded.emit(self.algorithms)
+
+            return self.algorithms
         except Exception as e:
             print(f"Error loading algorithms: {e}")
     
@@ -31,5 +34,7 @@ class Bridge(QObject):
         try:
             self.problems = load_problem_list()
             self.problems_loaded.emit(self.problems)
+            
+            return self.problems
         except Exception as e:
             print(f"Error loading problems: {e}")

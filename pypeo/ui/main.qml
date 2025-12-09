@@ -23,7 +23,6 @@ ApplicationWindow {
             console.log("Bridge detected. Loading data...")
             algorithms = bridge.getAlgorithms()
             problems = bridge.getProblems()
-            json.dumps(algorithms)
         } else {
             console.error("Bridge is NULL at startup!")
         }
