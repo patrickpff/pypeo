@@ -1,0 +1,18 @@
+{
+  "name": "DTLZ1",
+  "module": "dtlz1.main",
+  "description": "DTLZ1 test problem",
+  "supports_gpu": false,
+  "default_params": {
+    "n_objectives": 3,
+    "n_variables": 7
+  },
+  "publication": {
+    "title": "Check",
+    "authors": ["K. Deb"],
+    "year": 2002,
+    "journal": "Evolutionary",
+    "doi": "",
+    "link": ""
+  }
+}

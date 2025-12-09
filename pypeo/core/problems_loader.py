@@ -10,16 +10,27 @@ def load_problem_list():
     
     Returns a dictionary mapping problem names to their metadata.
     """
-    if not LIST_PATH.exists():
-        raise FileNotFoundError(f"problem list file not found at {LIST_PATH}")
-    
-    with open(LIST_PATH, 'r', encoding="utf-8") as f:
-        data = json.load(f)
+    problems = {}
+    problems_path = Path(__file__).parent.parent / "problems"
 
-    if 'problems' not in data or not isinstance(data['problems'], dict):
-        raise ValueError("Invalid format in problem list JSON file.")
-    
-    return data['problems']
+    for suite_dir in problems_path.iterdir():
+        if suite_dir.is_dir() and not suite_dir.name.startswith("_"):
+            problems = []
+                
+            for problem_dir in suite_dir.iterdir():
+                if problem_dir.is_dir() and not problem_dir.name.startswith("_"):
+                    metadata_file = problem_dir / "metadata.json"
+                    if metadata_file.exists():
+                        try:
+                            with open(metadata_file, 'r', encoding="utf-8") as f:
+                                problem_info = json.load(f)
+                                problems.append(problem_info)
+                        except json.JSONDecodeError:
+                            print(f"Warning: Could not decode JSON in {metadata_file}. Skipping.")
+                    else:
+                        print(f"Warning: No metadata.json found in {problem_dir}. Skipping.")
+                        
+    return problems
 
 
 def load_problem(name: str):

@@ -1,8 +1,0 @@
-{
-  "problems": {
-    "DTLZ1": {
-        "module": "dtlz1.main",
-        "description": "DLTZ1"
-    }
-  }
-}

@@ -20,13 +20,13 @@ def load_algorithm_list():
                 try:
                     with open(metadata_file, 'r', encoding="utf-8") as f:
                         algo_info = json.load(f)
-                        algorithms.append((algo_dir.name, algo_info))
+                        algorithms.append(algo_info)
                 except json.JSONDecodeError:
                     print(f"Warning: Could not decode JSON in {metadata_file}. Skipping.")
             else:
                 print(f"Warning: No metadata.json found in {algo_dir}. Skipping.")
-    
-    return dict(algorithms)
+                
+    return algorithms
 
 
 def load_algorithm(name: str):
