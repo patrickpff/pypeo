@@ -8,16 +8,20 @@ ColumnLayout {
     anchors.fill: parent
     anchors.margins: 16
 
+    // Recebe a lista carregada via Python/QML Bridge
     property var algorithms: []
+    property var problems: []
 
     signal algorithmSelected(string algorithmName)
 
     Component.onCompleted: {
         if (bridge) {
-            console.log("Bridge detected at AlgorithmList. Loading data...")
+            console.log("[AlgorithmList] Bridge detected, loading algorithms...")
             algorithms = bridge.getAlgorithms()
+
+            console.log("[AlgorithmList] Loaded algorithms:", JSON.stringify(algorithms))
         } else {
-            console.error("Bridge is NULL at AlgorithmList startup!")
+            console.error("[AlgorithmList] Bridge is NULL at startup!")
         }
     }
 
@@ -29,17 +33,29 @@ ColumnLayout {
     }
 
     ListView {
+        id: algoList
         model: algorithms
         clip: true
-        height: 250
+        Layout.preferredHeight: 250
+        Layout.fillWidth: true
 
         delegate: Button {
-            text: model.name
-            onClicked: root.algorithmSelected(model.name)
+            id: algoButton
+            width: algoList.width
+            text: modelData.name
+            
+            onClicked: {
+                console.log("[AlgorithmList] Algorithm clicked:", modelData.name)
+                algorithmList.algorithmSelected(modelData.name)
+            }
         }
     }
 
-    Rectangle { height: 2; color: "#ccc"; width: parent.width }
+    Rectangle {
+        height: 2
+        color: "#ccc"
+        width: parent.width
+    }
 
     Text {
         text: "Problems"
@@ -48,16 +64,21 @@ ColumnLayout {
     }
 
     ListView {
+        id: problemsList
         model: problems
         clip: true
-        height: 200
+        Layout.preferredHeight: 200
 
         delegate: Label {
-            text: model.name
+            text: modelData.name   // mesma estrutura da lista de algoritmos
         }
     }
 
-    Rectangle { height: 2; color: "#ccc"; width: parent.width }
+    Rectangle {
+        height: 2
+        color: "#ccc"
+        width: parent.width
+    }
 
     Text {
         text: "General Settings"
@@ -65,8 +86,17 @@ ColumnLayout {
         font.pointSize: 16
     }
 
-    CheckBox { text: "Use GPU" }
-    SpinBox { id: coreCount; from: 1; to: 64; value: 4; editable: true; }
+    CheckBox {
+        text: "Use GPU"
+    }
+
+    SpinBox {
+        id: coreCount
+        from: 1
+        to: 64
+        value: 4
+        editable: true
+    }
 
     Label {
         text: "cores"

@@ -25,7 +25,7 @@ def load_algorithm_list():
                     print(f"Warning: Could not decode JSON in {metadata_file}. Skipping.")
             else:
                 print(f"Warning: No metadata.json found in {algo_dir}. Skipping.")
-                
+    
     return algorithms
 
 

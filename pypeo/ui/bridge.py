@@ -9,32 +9,32 @@ class Bridge(QObject):
     Provides methods to load algorithms and retrieve their metadata.
     """
     
-    algorithms_loaded = Signal(dict)
-    problems_loaded = Signal(dict)
+    algorithms_loaded = Signal("QVariantList")
+    problems_loaded = Signal("QVariantList")
 
     def __init__(self):
         super().__init__()
         self.algorithms = {}
 
-    @Slot(result=dict)
+    @Slot(result="QVariantList")
     def getAlgorithms(self):
         """Load the list of available algorithms and emit a signal."""
         try:
             self.algorithms = load_algorithm_list()
             self.algorithms_loaded.emit(self.algorithms)
 
-            return self.algorithms
+            return json.loads(json.dumps(self.algorithms))
         except Exception as e:
             print(f"Error loading algorithms: {e}")
     
-    @Slot(result=dict)
+    @Slot(result="QVariantList")
     def getProblems(self):
         """Load the list of available problems and emit a signal."""
         # Assuming a similar structure for problems as for algorithms
         try:
             self.problems = load_problem_list()
             self.problems_loaded.emit(self.problems)
-            
-            return self.problems
+
+            return json.loads(json.dumps(self.problems))
         except Exception as e:
             print(f"Error loading problems: {e}")
