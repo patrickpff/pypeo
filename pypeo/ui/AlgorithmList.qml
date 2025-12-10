@@ -12,7 +12,7 @@ ColumnLayout {
     property var algorithms: []
     property var problems: []
 
-    signal algorithmSelected(string algorithmName)
+    signal algorithmSelected(var algorithm)
 
     Component.onCompleted: {
         if (bridge) {
@@ -46,7 +46,7 @@ ColumnLayout {
             
             onClicked: {
                 console.log("[AlgorithmList] Algorithm clicked:", modelData.name)
-                algorithmList.algorithmSelected(modelData.name)
+                algorithmList.algorithmSelected(modelData)
             }
         }
     }

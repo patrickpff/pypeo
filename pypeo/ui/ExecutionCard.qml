@@ -7,10 +7,11 @@ Rectangle {
     width: parent.width
     implicitHeight: column.implicitHeight + 28   // manual padding
     radius: 10
-    color: "#ffffff"
-    border.color: "#ddd"
+    color: "#f7f7f7"
+    border.color: "#ccc"
 
-    property string algorithmName
+    property var algorithm: []  // <-- data for this execution
+    property var params: []     // <-- parameters for this execution
     property var problems: []   // <-- list of problems in this execution
 
     ColumnLayout {
@@ -27,10 +28,20 @@ Rectangle {
 
         // Show list of problems
         Repeater {
-            model: problems.length
+            model: Object.keys(params)
 
             Text {
-                text: "- " + problems[index]
+                text: modelData + ": "
+                Layout.preferredWidth: 140
+                font.pointSize: 14
+            }
+
+            TextField {
+                text: params[modelData]
+                onTextChanged: {
+                    params[modelData] = Number(text)
+                }
+                Layout.fillWidth: true
                 font.pointSize: 14
             }
         }

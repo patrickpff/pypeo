@@ -11,6 +11,7 @@ class Bridge(QObject):
     
     algorithms_loaded = Signal("QVariantList")
     problems_loaded = Signal("QVariantList")
+    execution_added = Signal("QVariantList")
 
     def __init__(self):
         super().__init__()
@@ -38,3 +39,23 @@ class Bridge(QObject):
             return json.loads(json.dumps(self.problems))
         except Exception as e:
             print(f"Error loading problems: {e}")
+    
+    @Slot(str, result=bool)
+    def addExecution(self, algorithm_name: str) -> bool:
+        """
+        Find algorithm metadata and send it to QML as an execution card.
+        """
+        try:
+            # Find the algorithm metadata
+            algorithm_metadata = next((a for a in self.algorithms if a['name'] == algorithm_name), None)
+            if algorithm_metadata is None:
+                print(f"[Bridge] Algorithm '{algorithm_name}' not found.")
+                return False
+
+            # Emit the execution_added signal with the algorithm metadata
+            self.execution_added.emit([algorithm_metadata])
+            print(f"[Bridge] Execution for algorithm '{algorithm_name}' added.")
+            return True
+        except Exception as e:
+            print(f"Error adding execution for algorithm '{algorithm_name}': {e}")
+            return False

@@ -6,8 +6,29 @@ Item {
     id: queue
     width: parent.width
 
-    // List of selected problems for execution
-    property var problems: []
+    // List of executions (selected algorithms)
+    property var executions: []
+
+    function addExecution(algorithm) {
+        console.log("[ExecutionQueue] Adding execution for algorithm:", algorithm.name)
+        executions.push({
+            algorithm: algorithm,
+            params: JSON.parse(JSON.stringify(algorithm.default_params)),  // deep copy
+            problems: []  // initially no problems selected
+        })
+        executionsChanged()
+    }
+
+    Component.onCompleted: {
+        // Connect to bridge signal for new executions
+        bridge.execution_added.connect(onExecutionAdded)
+    }
+
+    function onExecutionAdded(executionObj) {
+        console.log("[ExecutionQueue] New execution added:", JSON.stringify(executionObj))
+
+        executions.push(executionObj)
+    }
 
     ColumnLayout {
         width: parent.width
@@ -15,14 +36,11 @@ Item {
 
         // Show cards for each selected problem
         Repeater {
-            // model: selectedProblems.length
+            model: executions
 
             ExecutionCard {
                 width: queue.width
-
-                // Each card gets its data from the selectedProblems array
-                // algorithmName: selectedProblems[index].name
-                // problems: selectedProblems[index].problems
+                algorithm: modelData
             }
         }
     }

@@ -37,7 +37,7 @@ ApplicationWindow {
         AlgorithmList {
             width: parent.width
             algorithms: window.algorithms
-            onAlgorithmSelected: queue.addExecution(algorithmName)
+            onAlgorithmSelected: queue.addExecution(algorithm)
         }
     }
 
@@ -71,7 +71,7 @@ ApplicationWindow {
             Layout.preferredWidth: parent.width * 0.55
             Layout.fillHeight: true
 
-            problems: window.problems
+            // problems: window.problems
         }
 
         // Column 3 - Charts
