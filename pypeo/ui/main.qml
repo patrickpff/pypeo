@@ -19,6 +19,7 @@ ApplicationWindow {
     property var problems: []
 
     Component.onCompleted: {
+        Qt.application.style = "Fusion"
         if (bridge) {
             console.log("Bridge detected. Loading data...")
             algorithms = bridge.getAlgorithms()
@@ -68,7 +69,7 @@ ApplicationWindow {
         ExecutionQueue {
             id: queue
             Layout.fillWidth: true
-            Layout.preferredWidth: parent.width * 0.55
+            Layout.preferredWidth: parent.width * 0.23
             Layout.fillHeight: true
 
             // problems: window.problems
@@ -76,7 +77,7 @@ ApplicationWindow {
 
         // Column 3 - Charts
         Rectangle {
-            Layout.preferredWidth: parent.width * 0.23
+            Layout.preferredWidth: parent.width * 0.55
             Layout.fillHeight: true
             color: "#f4f4f4"
 

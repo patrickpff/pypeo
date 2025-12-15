@@ -2,9 +2,12 @@ from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
 from pypeo.ui.bridge import Bridge
 import sys
+import os
 
 def main():
     """Main entry point for the Pypeo GUI application."""
+    os.environ["QT_QUICK_CONTROLS_STYLE"] = "Fusion"
+
     app = QGuiApplication(sys.argv)
 
     engine = QQmlApplicationEngine()

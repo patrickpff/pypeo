@@ -1,6 +1,6 @@
 {
     "name": "MOEA/D-DE",
-    "module": "moea_d_de.main",
+    "module": "moea_d_de",
     "description": "MOEA/D enhanced with Differential Evolution operators",
 
     "publication": {

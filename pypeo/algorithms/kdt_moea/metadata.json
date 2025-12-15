@@ -1,6 +1,6 @@
 {
     "name": "KDT-MOEA",
-    "module": "kdt_moea.main",
+    "module": "kdt_moea",
     "description": "K-d Tree based Multiobjective Evolutionary Algorithm",
 
     "publication": {

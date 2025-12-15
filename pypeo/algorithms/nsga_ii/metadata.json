@@ -1,6 +1,6 @@
 {
     "name": "NSGA-II",
-    "module": "nsga_ii.main",
+    "module": "nsga_ii",
     "description": "Non-dominated Sorting Genetic Algorithm II",
 
     "publication": {

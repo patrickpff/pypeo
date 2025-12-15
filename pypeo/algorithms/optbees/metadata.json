@@ -1,6 +1,6 @@
 {
     "name": "OptBees",
-    "module": "optbees.main",
+    "module": "optbees",
     "description": "Bee-inspired algorithm for optimization and classification rule mining",
 
     "publication": {

@@ -14,19 +14,58 @@ Rectangle {
     property var params: []     // <-- parameters for this execution
     property var problems: []   // <-- list of problems in this execution
 
+    signal removeRequested()
+    signal runRequested()
+
     ColumnLayout {
         id: column
         anchors.margins: 14
         anchors.fill: parent
         spacing: 8
 
-        Text {
-            text: algorithm && algorithm.name ? algorithm.name : ""
-            font.bold: true
-            font.pointSize: 18
+        // ========================
+        // HEADER
+        // ========================
+        RowLayout {
+            Layout.fillWidth: true
+
+            Text {
+                text: algorithm && algorithm.name ? algorithm.name : ""
+                font.pointSize: 17
+                font.bold: true
+                color: "#222"
+                Layout.fillWidth: true
+                elide: Text.ElideRight
+            }
+
+            ToolButton {
+                text: "✖"
+                onClicked: removeRequested()
+
+                contentItem: Text {
+                    text: parent.text
+                    color: parent.hovered ? "#c82333" : "#888"
+                    font.bold: true
+                }
+
+                background: Rectangle {
+                    color: "transparent"
+                }
+
+                ToolTip.visible: hovered
+                ToolTip.text: "Remove from queue"
+            }
         }
 
-        // Show list of problems
+        Rectangle {
+            Layout.fillWidth: true
+            height: 1
+            color: "#e0e0e0"
+        }
+
+        // ========================
+        // PARAMETERS
+        // ========================
         Repeater {
             model: Object.keys(params)
 
@@ -51,6 +90,32 @@ Rectangle {
             }
         }
 
+        // ========================
+        // ACTIONS
+        // ========================
+        RowLayout {
+            Layout.fillWidth: true
+            
+            Item { Layout.fillWidth: true }
+
+            Button {
+                text: "▶ Run"
+                onClicked: runRequested()
+
+                contentItem: Text {
+                    text: parent.text
+                    color: parent.enabled ? "#fff": "#777"
+                    font.bold: true
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
+
+                background: Rectangle {
+                    radius: 6
+                    color: parent.pressed ? "#1e7e34" : parent.hovered ? "#28a745" : "#23923d"
+                }
+            }
+        }
         Button {
             text: "Run"
             width: 100

@@ -1,6 +1,7 @@
 from PySide6.QtCore import QObject, Signal, Slot
 from pypeo.core.algorithms_loader import load_algorithm_list
 from pypeo.core.problems_loader import load_problem_list
+from pypeo.core.executor import Executor
 import json
 
 class Bridge(QObject):
@@ -16,6 +17,7 @@ class Bridge(QObject):
     def __init__(self):
         super().__init__()
         self.algorithms = {}
+        self.executor = Executor()
 
     @Slot(result="QVariantList")
     def getAlgorithms(self):
@@ -59,3 +61,16 @@ class Bridge(QObject):
         except Exception as e:
             print(f"Error adding execution for algorithm '{algorithm_name}': {e}")
             return False
+    
+    @Slot(list)
+    def runExecutionQueue(self, queue):
+        for execution in queue:
+            self.executor.run(
+                algorithm=execution["algorithm"],
+                problem=execution.get("problem"),
+                params=execution.get("params")
+            )
+    
+    @Slot(dict)
+    def runSingleAlgorithm(self, algorithm):
+        self.executor.run(algorithm=algorithm)

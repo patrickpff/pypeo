@@ -1,6 +1,6 @@
 {
     "name": "MOEA/D",
-    "module": "moea_d.main",
+    "module": "moea_d",
     "description": "Multiobjective Evolutionary Algorithm based on Decomposition",
 
     "publication": {
