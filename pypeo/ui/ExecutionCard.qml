@@ -10,7 +10,7 @@ Rectangle {
     color: "#f7f7f7"
     border.color: "#ccc"
 
-    property var algorithm: []  // <-- data for this execution
+    property var algorithm: ({})  // <-- data for this execution
     property var params: []     // <-- parameters for this execution
     property var problems: []   // <-- list of problems in this execution
 
@@ -21,7 +21,7 @@ Rectangle {
         spacing: 8
 
         Text {
-            text: algorithmName
+            text: algorithm && algorithm.name ? algorithm.name : ""
             font.bold: true
             font.pointSize: 18
         }
@@ -30,19 +30,24 @@ Rectangle {
         Repeater {
             model: Object.keys(params)
 
-            Text {
-                text: modelData + ": "
-                Layout.preferredWidth: 140
-                font.pointSize: 14
-            }
-
-            TextField {
-                text: params[modelData]
-                onTextChanged: {
-                    params[modelData] = Number(text)
-                }
+            delegate: RowLayout {
+                spacing: 10
                 Layout.fillWidth: true
-                font.pointSize: 14
+                
+                Text {
+                    text: modelData + ": "
+                    Layout.preferredWidth: 140
+                    font.pointSize: 14
+                }
+
+                TextField {
+                    text: params[modelData]
+                    onTextChanged: {
+                        params[modelData] = Number(text)
+                    }
+                    Layout.fillWidth: true
+                    font.pointSize: 14
+                }
             }
         }
 
