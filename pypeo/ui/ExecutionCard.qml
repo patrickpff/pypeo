@@ -2,13 +2,15 @@ import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
+import "Theme"
+
 Rectangle {
     id: card
     width: parent.width
     implicitHeight: column.implicitHeight + 28   // manual padding
-    radius: 10
-    color: "#f7f7f7"
-    border.color: "#ccc"
+    radius: Theme.radiusLG
+    color: Theme.surface
+    border.color: Theme.border
 
     property var algorithm: ({})  // <-- data for this execution
     property var params: []     // <-- parameters for this execution
@@ -20,8 +22,10 @@ Rectangle {
     ColumnLayout {
         id: column
         anchors.margins: 14
-        anchors.fill: parent
-        spacing: 8
+        width: parent.width - 28
+        x: 14
+        y: 14
+        spacing: Theme.spacingSM
 
         // ========================
         // HEADER
@@ -33,7 +37,7 @@ Rectangle {
                 text: algorithm && algorithm.name ? algorithm.name : ""
                 font.pointSize: 17
                 font.bold: true
-                color: "#222"
+                color: Theme.textPrimary
                 Layout.fillWidth: true
                 elide: Text.ElideRight
             }
@@ -44,7 +48,7 @@ Rectangle {
 
                 contentItem: Text {
                     text: parent.text
-                    color: parent.hovered ? "#c82333" : "#888"
+                    color: parent.hovered ? Theme.danger : Theme.disabledText
                     font.bold: true
                 }
 
@@ -60,7 +64,7 @@ Rectangle {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: "#e0e0e0"
+            color: Theme.divider
         }
 
         // ========================
@@ -70,13 +74,14 @@ Rectangle {
             model: Object.keys(params)
 
             delegate: RowLayout {
-                spacing: 10
+                spacing: Theme.spacingMD
                 Layout.fillWidth: true
                 
                 Text {
                     text: modelData + ": "
                     Layout.preferredWidth: 140
                     font.pointSize: 14
+                    color: Theme.textSecondary
                 }
 
                 TextField {
@@ -115,10 +120,6 @@ Rectangle {
                     color: parent.pressed ? "#1e7e34" : parent.hovered ? "#28a745" : "#23923d"
                 }
             }
-        }
-        Button {
-            text: "Run"
-            width: 100
         }
     }
 }

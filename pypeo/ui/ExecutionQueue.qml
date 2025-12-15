@@ -2,6 +2,8 @@ import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
+import "Theme"
+
 ColumnLayout {
     id: queue
     Layout.fillWidth: true
@@ -11,7 +13,6 @@ ColumnLayout {
     // =========================
     // DATA
     // =========================
-    // property var executions: []
     ListModel {
         id: executionsModel
     }
@@ -23,7 +24,6 @@ ColumnLayout {
             params: JSON.parse(JSON.stringify(algorithm.default_params)),
             problems: []
         })
-        // executionsChanged()
     }
 
     function runQueue() {
@@ -51,8 +51,9 @@ ColumnLayout {
     Rectangle {
         Layout.fillWidth: true
         Layout.preferredHeight: 48
-        radius: 6
-        color: "#2a2a2a"
+        radius: Theme.radiusMD
+        color: Theme.panel
+        border.color: Theme.border
 
         RowLayout {
             anchors.fill: parent
@@ -60,9 +61,24 @@ ColumnLayout {
 
             Text {
                 text: "Execution Queue"
-                color: "white"
+                color: Theme.textPrimary
                 font.bold: true
                 Layout.fillWidth: true
+            }
+
+            Text { text: "Executions per algorithm:" }
+
+            SpinBox {
+                id: numExecutions
+                from: 1
+                to: 10000
+                value: 30
+                editable: true
+
+                validator: IntValidator {
+                    bottom: 1
+                    top: 10000
+                }
             }
 
             Button {
@@ -113,11 +129,12 @@ ColumnLayout {
         clip: true
 
         model: executionsModel
+        spacing: Theme.spacingMD
 
         // ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         ScrollBar.vertical: ScrollBar {
             id: vbar
-            policy: ScrollBar.AsNeeded
+            policy: ScrollBar.Auto
             implicitWidth: 6
 
             contentItem: Rectangle {
@@ -131,32 +148,25 @@ ColumnLayout {
             }
         }
 
-        delegate: ExecutionCard {
-            width: ListView.view.width - 6
-            algorithm: model.algorithm
-            params: model.params
-            problems: model.problems
+        delegate: Item {
+            width: ListView.view.width
+            height: card.implicitHeight + Theme.spacingMD
 
-            onRemoveRequested: executionsModel.remove(index)
-            onRunRequested: {
-                bridge.runSingleAlgorithm(model)
+            ExecutionCard {
+                id: card
+                width: parent.width - 6
+                // anchors.top: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
+
+                algorithm: model.algorithm
+                params: model.params
+                problems: model.problems
+
+                onRemoveRequested: executionsModel.remove(index)
+                onRunRequested: {
+                    bridge.runSingleAlgorithm(model)
+                }
             }
         }
-
-        // Column {
-        //     width: parent.width
-        //     spacing: 12
-
-        //     Repeater {
-        //         model: executionsModel
-
-        //         ExecutionCard {
-        //             width: parent.width
-        //             algorithm: model.algorithm
-        //             params: model.params
-        //             problems: model.problems
-        //         }
-        //     }
-        // }
     }
 }

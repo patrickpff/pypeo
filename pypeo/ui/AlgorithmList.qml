@@ -2,6 +2,8 @@ import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
+import "Theme"
+
 ColumnLayout {
     id: algorithmList
     spacing: 12
@@ -29,7 +31,8 @@ ColumnLayout {
     Text {
         text: "Algorithms"
         font.bold: true
-        font.pointSize: 16
+        font.pointSize: Theme.fontLG
+        color: Theme.textPrimary
     }
 
     ListView {
@@ -53,14 +56,15 @@ ColumnLayout {
 
     Rectangle {
         height: 2
-        color: "#ccc"
+        color: Theme.divider
         width: parent.width
     }
 
     Text {
         text: "Problems"
         font.bold: true
-        font.pointSize: 16
+        font.pointSize: Theme.fontLG
+        color: Theme.textPrimary
     }
 
     ListView {
@@ -76,14 +80,15 @@ ColumnLayout {
 
     Rectangle {
         height: 2
-        color: "#ccc"
+        color: Theme.divider
         width: parent.width
     }
 
     Text {
         text: "General Settings"
         font.bold: true
-        font.pointSize: 16
+        font.pointSize: Theme.fontLG
+        color: Theme.textPrimary
     }
 
     CheckBox {

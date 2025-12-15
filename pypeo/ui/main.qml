@@ -3,23 +3,22 @@ import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
 import "."
+import "Theme"
 
 ApplicationWindow {
     id: window
     width: 1400
     height: 900
     visible: true
+    color: Theme.appBackground
     title: "Pypeo - Python Plataform for Evolutionary Optimization"
-
-    // Bridge to Python (injetado após o QML carregar)
-    // property var bridge: null
 
     // Data loaded from Python
     property var algorithms: []
     property var problems: []
 
     Component.onCompleted: {
-        Qt.application.style = "Fusion"
+        // Qt.application.style = "Fusion"
         if (bridge) {
             console.log("Bridge detected. Loading data...")
             algorithms = bridge.getAlgorithms()
@@ -54,52 +53,64 @@ ApplicationWindow {
     }
 
     // Main content area
-    RowLayout {
+    ColumnLayout {
         anchors.fill: parent
-        anchors.topMargin: 40
+        spacing: 0
 
-        // Column 1 - placeholder
-        Rectangle {
-            width: 0
-            height: parent.height
-            color: "transparent"
-        }
-
-        // Column 2 - Execution queue
-        ExecutionQueue {
-            id: queue
+        // Espaço superior (mantém seu botão ≡)
+        Item {
             Layout.fillWidth: true
-            Layout.preferredWidth: parent.width * 0.23
-            Layout.fillHeight: true
-
-            // problems: window.problems
+            Layout.preferredHeight: 40
         }
 
-        // Column 3 - Charts
-        Rectangle {
-            Layout.preferredWidth: parent.width * 0.55
+        // =========================
+        // MAIN CONTENT
+        // =========================
+        RowLayout {
+            Layout.fillWidth: true
             Layout.fillHeight: true
-            color: "#f4f4f4"
+
+            // Column 1 - placeholder
+            Rectangle {
+                width: 0
+                color: "transparent"
+            }
+
+            // Column 2 - Execution queue
+            ExecutionQueue {
+                id: queue
+                Layout.fillHeight: true
+                Layout.preferredWidth: window.width * 0.23
+            }
+
+            // Column 3 - Charts
+            Rectangle {
+                Layout.fillHeight: true
+                Layout.preferredWidth: window.width * 0.55
+                color: "#f4f4f4"
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "Charts will appear here"
+                    color: "#666"
+                }
+            }
+        }
+
+        // =========================
+        // STATUS BAR (já existente)
+        // =========================
+        Rectangle {
+            id: statusBar
+            Layout.fillWidth: true
+            Layout.preferredHeight: 30
+            color: "#222"
 
             Text {
                 anchors.centerIn: parent
-                text: "Charts will appear here"
-                color: "#666"
+                text: "Ready"
+                color: "white"
             }
-        }
-    }
-
-    // Footer
-    Rectangle {
-        anchors.bottom: parent.bottom
-        width: parent.width
-        height: 30
-        color: "#222"
-
-        Text {
-            anchors.centerIn: parent
-            text: "Ready"
-            color: "white"
         }
     }
 }
