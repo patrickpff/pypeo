@@ -1,4 +1,5 @@
-# TODO: NSGA-II main file
+import numpy as np
+import random
 
 def run(use_gpu: bool = False, **params):
     print("=======================================")
