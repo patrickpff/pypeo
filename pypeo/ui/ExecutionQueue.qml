@@ -8,7 +8,7 @@ ColumnLayout {
     id: queue
     Layout.fillWidth: true
     Layout.fillHeight: true
-    spacing: 8
+    spacing: Theme.spacingSM
 
     // =========================
     // DATA
@@ -66,7 +66,10 @@ ColumnLayout {
                 Layout.fillWidth: true
             }
 
-            Text { text: "Executions per algorithm:" }
+            Text { 
+                text: "Executions per algorithm:"
+                color: Theme.textPrimary
+            }
 
             SpinBox {
                 id: numExecutions
@@ -88,15 +91,18 @@ ColumnLayout {
 
                 contentItem: Text {
                     text: parent.text
-                    color: parent.enabled ? "#fff" : "#777"
+                    color: parent.enabled ? Theme.textPrimary : Theme.textMuted
                     font.bold: true
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignHCenter
                 }
 
                 background: Rectangle {
-                    radius: 6
-                    color: !parent.enabled? "#444" : parent.pressed ? "#1e7e34" : parent.hovered ? "#28a745" : "#23923d"
+                    radius: Theme.radiusMD
+                    color: !parent.enabled ? Theme.disabledText 
+                        : parent.pressed ? Theme.primaryPressed 
+                        : parent.hovered ? Theme.primaryHover 
+                        : Theme.primary
                 }
             }
 
@@ -107,14 +113,17 @@ ColumnLayout {
 
                 contentItem: Text {
                     text: parent.text
-                    color: parent.enabled ? "#fff" : "#777"
+                    color: parent.enabled ? Theme.textPrimary : Theme.textMuted
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignHCenter
                 }
 
                 background: Rectangle {
-                    radius: 6
-                    color: !parent.enabled? "#444" : parent.pressed ? "#a71d2a" : parent.hovered ? "#dc3545" : "#c82333"
+                    radius: Theme.radiusMD
+                    color: !parent.enabled ? Theme.disabledText 
+                        : parent.pressed ? Theme.dangerPressed 
+                        : parent.hovered ? Theme.dangerHover 
+                        : Theme.danger
                 }
             }
         }
