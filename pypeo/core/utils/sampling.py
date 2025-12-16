@@ -1,41 +1,30 @@
 import numpy as np
+from core.individual import Individual
 
-def random_sampling(problem, n, rng=None):
+def uniform_random_sampling(problem, n, rng=None, xp=np):
     """
     Generate an initial population using uniform random sampling.
 
-    Decision variables are sampled uniformly within the problem bounds
-    and evaluated using the problem's objective function.
-
-    :param problem: Optimization problem definition containing bounds
-                    and an evaluation method.
-    :type problem: object
-    :param n: Number of individuals to generate.
-    :type n: int
-    :param rng: NumPy random number generator. If None, a default
-                generator is created.
-    :type rng: numpy.random.Generator, optional
-    :return: List of sampled individuals containing decision variables
-             and objective values.
-    :rtype: list[dict]
+    :param problem: Problem object with bounds and evaluate().
+    :param n: Number of individuals.
+    :param rng: Random generator (optional).
+    :param xp: Numerical library (numpy or cupy).
+    :return: List of Individual instances.
     """
     if rng is None:
-        rng = np.random.default_rng()
+        rng = xp.random.default_rng()
 
     population = []
 
     for _ in range(n):
-        x = rng.uniform(
+        x = xp.array(rng.uniform(
             low=problem.lower_bounds,
             high=problem.upper_bounds,
             size=problem.n_variables
-        )
+        ))
 
-        f = problem.evaluate(x)
-
-        population.append({
-            "x": x,
-            "f": f
-        })
+        ind = Individual(x)
+        ind.evaluate(problem)
+        population.append(ind)
     
     return population
