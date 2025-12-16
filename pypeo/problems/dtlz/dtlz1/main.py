@@ -36,7 +36,7 @@ class DTLZ1:
         self.lower_bounds = np.zeros(n_variables)
         self.upper_bounds = np.ones(n_variables)
     
-    def evaluate(self, x):
+    def evaluate(self, x, xp=np):
         """
         Evaluate the objective functions for a decision vector.
 
@@ -45,24 +45,19 @@ class DTLZ1:
         :return: Objective vector.
         :rtype: numpy.ndarray
         """
-        x = np.asarray(x)
+        x = xp.array(x)
 
         if x.shape[0] != self.n_variables:
             raise ValueError("Invalid decision vector size")
         
         m = self.n_objectives
         n = self.n_variables
+        k = n - m + 1
 
         # g(x)
-        g = 100 * (
-            k +
-            np.sum(
-                (x[m - 1:] - 0.5) ** 2 -
-                np.cos(20 * np.pi * (x[m - 1:] - 0.5))
-            )
-        )
+        g = 100 * (k + xp.sum((x[n - k:] - 0.5) ** 2 - xp.cos(20 * xp.pi * (x[n - k:] - 0.5))))
 
-        f = np.zeros(m)
+        f = xp.zeros(m)
 
         for i in range(m):
             f[i] = 0.5 * (1 + g)

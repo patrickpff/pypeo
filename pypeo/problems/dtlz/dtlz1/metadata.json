@@ -1,18 +1,24 @@
 {
   "name": "DTLZ1",
-  "module": "dtlz1.main",
-  "description": "DTLZ1 test problem",
-  "supports_gpu": false,
-  "default_params": {
-    "n_objectives": 3,
-    "n_variables": 7
-  },
-  "publication": {
-    "title": "Check",
-    "authors": ["K. Deb"],
-    "year": 2002,
-    "journal": "Evolutionary",
-    "doi": "",
-    "link": ""
+  "suite": "DTLZ",
+  "module": "dtlz.dtlz1.main",
+  "description": "DTLZ1 multi-objective benchmark problem.",
+
+  "configurable": {
+    "n_objectives": {
+      "label": "Number of objectives",
+      "type": "int",
+      "min": 2,
+      "max": 20,
+      "default": 3
+    },
+    "n_variables": {
+      "label": "Number of variables",
+      "type": "int",
+      "min": 3,
+      "max": 100,
+      "default": 7,
+      "rule": "n_variables >= n_objectives"
+    }
   }
 }

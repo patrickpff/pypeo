@@ -4,6 +4,7 @@ import QtQuick.Layouts 1.15
 
 import "."
 import "Theme"
+import "components"
 
 ApplicationWindow {
     id: window
@@ -17,8 +18,10 @@ ApplicationWindow {
     property var algorithms: []
     property var problems: []
 
+    readonly property int queueWidth: width * 0.23
+    readonly property int problemWidth: width * 0.30
+
     Component.onCompleted: {
-        // Qt.application.style = "Fusion"
         if (bridge) {
             console.log("Bridge detected. Loading data...")
             algorithms = bridge.getAlgorithms()
@@ -34,10 +37,36 @@ ApplicationWindow {
         width: parent.width * 0.22
         height: parent.height
 
-        AlgorithmList {
-            width: parent.width
-            algorithms: window.algorithms
-            onAlgorithmSelected: queue.addExecution(algorithm)
+        Pane {
+            anchors.fill: parent
+            padding: Theme.spacingLG
+            background: Rectangle {
+                color: Theme.surface
+            }
+
+            ColumnLayout {
+                anchors.fill: parent
+                spacing: Theme.spacingMD
+
+                AlgorithmList {
+                    Layout.fillWidth: true
+                    algorithms: window.algorithms
+                    onAlgorithmSelected: queue.addExecution(algorithm)
+                }
+
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 1
+                    color: Theme.surfaceAlt
+                }
+
+                ProblemList {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    problems: window.problems
+                    onProblemSelected: problemConfigPanel.openProblem(problem)
+                }
+            }
         }
     }
 
@@ -57,10 +86,14 @@ ApplicationWindow {
         anchors.fill: parent
         spacing: 0
 
-        // Espaço superior (mantém seu botão ≡)
+        // Superior space (keep the ≡ button)
         Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 40
+        }
+
+        ExecutionToolbar {
+            Layout.fillWidth: true
         }
 
         // =========================
@@ -70,23 +103,27 @@ ApplicationWindow {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            // Column 1 - placeholder
-            Rectangle {
-                width: 0
-                color: "transparent"
-            }
-
-            // Column 2 - Execution queue
+            // Column 1 - Execution queue
             ExecutionQueue {
                 id: queue
                 Layout.fillHeight: true
-                Layout.preferredWidth: window.width * 0.23
+                Layout.minimumWidth: window.queueWidth
+                Layout.maximumWidth: window.queueWidth
             }
+
+            // Column 2 - Problem Config
+            ProblemConfigPanel {
+                id: problemPanel
+                Layout.fillHeight: true
+                Layout.minimumWidth: window.problemWidth
+                Layout.maximumWidth: window.problemWidth
+            }
+
 
             // Column 3 - Charts
             Rectangle {
                 Layout.fillHeight: true
-                Layout.preferredWidth: window.width * 0.55
+                Layout.fillWidth: true
                 color: "#f4f4f4"
 
                 Text {
@@ -98,7 +135,7 @@ ApplicationWindow {
         }
 
         // =========================
-        // STATUS BAR (já existente)
+        // STATUS BAR
         // =========================
         Rectangle {
             id: statusBar

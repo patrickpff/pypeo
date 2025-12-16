@@ -1,21 +1,38 @@
 {
-    "name": "KDT-MOEA",
-    "module": "kdt_moea",
-    "description": "K-d Tree based Multiobjective Evolutionary Algorithm",
+  "name": "KDT/MOEA",
+  "module": "kdt_moea.main",
+  "description": "TODO: FINISH THIS IMPLEMENTATION",
 
-    "publication": {
-      "title": "K-d Tree Based Multi-objective Evolutionary Algorithm",
-      "authors": ["J. Yang", "Y. Jin", "B. Sendhoff"],
-      "year": 2011,
-      "journal": "2011 IEEE Congress on Evolutionary Computation",
-      "doi": "10.1109/CEC.2011.5949673",
-      "link": "https://ieeexplore.ieee.org/document/5949673"
+  "supports_gpu": true,
+
+  "configurable": {
+    "population_size": {
+      "label": "Population size",
+      "type": "int",
+      "min": 10,
+      "max": 10000,
+      "default": 100
     },
-
-    "supports_gpu": false,
-
-    "default_params": {
-      "population_size": 150,
-      "generations": 200
+    "generations": {
+      "label": "Generations",
+      "type": "int",
+      "min": 1,
+      "max": 10000,
+      "default": 200
+    },
+    "crossover_prob": {
+      "label": "Crossover probability",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.9
+    },
+    "mutation_prob": {
+      "label": "Mutation probability",
+      "type": "float",
+      "min": 0.0,
+      "max": 1.0,
+      "default": 0.1
     }
+  }
 }

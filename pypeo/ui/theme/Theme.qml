@@ -54,6 +54,12 @@ QtObject {
     readonly property int spacingXL: 24
 
     // =========================
+    // PADDING
+    // =========================
+    readonly property int paddingSM: 6
+    readonly property int paddingMD: 8
+
+    // =========================
     // RADIUS
     // =========================
     readonly property int radiusSM: 4
@@ -68,5 +74,4 @@ QtObject {
     readonly property int fontMD: 14
     readonly property int fontLG: 17
     readonly property int fontXL: 20
-
 }

@@ -96,6 +96,29 @@ Built with **Qt/QML**, focusing on:
 The `bridge.py` module exposes Python objects and data models to QML.
 
 ---
+## Metadata
+### Problems example
+```
+{
+  "name": "Human readable name",
+  "suite": "Optional (problemas)",
+  "module": "python.import.path",
+  "description": "Optional short description",
+
+  "supports_gpu": true | false,
+
+  "configurable": {
+    "...": { }
+  },
+
+  "default_params": {
+    "...": value
+  }
+}
+
+```
+
+### Algorithm example
 
 ## Running the Application
 
