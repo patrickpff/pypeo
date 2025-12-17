@@ -70,35 +70,20 @@ Rectangle {
         // ========================
         // PARAMETERS
         // ========================
-        Repeater {
-            model: Object.keys(params)
+        // Repeater {
+        //     model: Object.keys(params)
 
-            delegate: RowLayout {
-                spacing: Theme.spacingMD
-                Layout.fillWidth: true
+        //     delegate: RowLayout {
+        //         spacing: Theme.spacingMD
+        //         Layout.fillWidth: true
                 
-                AlgorithmSettings {
-                    Layout.fillWidth: true
-                    algorithm: root.algorithm
-                    params: root.params
-                }
-                // Text {
-                //     text: modelData + ": "
-                //     Layout.preferredWidth: 140
-                //     font.pointSize: 14
-                //     color: Theme.textSecondary
-                // }
-
-                // TextField {
-                //     text: params[modelData]
-                //     onTextChanged: {
-                //         params[modelData] = Number(text)
-                //     }
-                //     Layout.fillWidth: true
-                //     font.pointSize: 14
-                // }
-            }
+        AlgorithmSettings {
+            Layout.fillWidth: true
+            algorithm: card.algorithm
+            params: card.params
         }
+        //     }
+        // }
 
         // ========================
         // ACTIONS

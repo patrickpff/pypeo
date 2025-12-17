@@ -20,7 +20,6 @@ ColumnLayout {
     function addExecution(algorithm) {
         console.log("[ExecutionQueue] Adding execution:", algorithm.name)
         let params = {}
-
         if (algorithm.configurable) {
             for (let key in algorithm.configurable) {
                 params[key] = algorithm.configurable[key].default

@@ -16,7 +16,7 @@ ColumnLayout {
             ? Object.keys(algorithm.configurable)
             : []
 
-        delegate: Item {
+        delegate: ColumnLayout {
             width: parent.width
             height: field.implicitHeight
 
