@@ -77,21 +77,26 @@ Rectangle {
                 spacing: Theme.spacingMD
                 Layout.fillWidth: true
                 
-                Text {
-                    text: modelData + ": "
-                    Layout.preferredWidth: 140
-                    font.pointSize: 14
-                    color: Theme.textSecondary
-                }
-
-                TextField {
-                    text: params[modelData]
-                    onTextChanged: {
-                        params[modelData] = Number(text)
-                    }
+                AlgorithmSettings {
                     Layout.fillWidth: true
-                    font.pointSize: 14
+                    algorithm: root.algorithm
+                    params: root.params
                 }
+                // Text {
+                //     text: modelData + ": "
+                //     Layout.preferredWidth: 140
+                //     font.pointSize: 14
+                //     color: Theme.textSecondary
+                // }
+
+                // TextField {
+                //     text: params[modelData]
+                //     onTextChanged: {
+                //         params[modelData] = Number(text)
+                //     }
+                //     Layout.fillWidth: true
+                //     font.pointSize: 14
+                // }
             }
         }
 

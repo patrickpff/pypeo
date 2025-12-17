@@ -22,7 +22,7 @@ ColumnLayout {
             console.log("[AlgorithmList] Bridge detected, loading algorithms...")
             algorithms = bridge.getAlgorithms()
 
-            console.log("[AlgorithmList] Loaded algorithms:", JSON.stringify(algorithms))
+            // console.log("[AlgorithmList] Loaded algorithms:", JSON.stringify(algorithms))
         } else {
             console.error("[AlgorithmList] Bridge is NULL at startup!")
         }

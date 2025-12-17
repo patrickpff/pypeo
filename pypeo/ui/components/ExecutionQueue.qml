@@ -19,9 +19,17 @@ ColumnLayout {
 
     function addExecution(algorithm) {
         console.log("[ExecutionQueue] Adding execution:", algorithm.name)
+        let params = {}
+
+        if (algorithm.configurable) {
+            for (let key in algorithm.configurable) {
+                params[key] = algorithm.configurable[key].default
+            }
+        }
+
         executionsModel.append({
             algorithm: algorithm,
-            params: JSON.parse(JSON.stringify(algorithm.default_params)),
+            params: params,
             problems: []
         })
     }
@@ -59,7 +67,7 @@ ColumnLayout {
         // ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
         ScrollBar.vertical: ScrollBar {
             id: vbar
-            policy: ScrollBar.Auto
+            policy: ScrollBar.AsNeeded
             implicitWidth: 6
 
             contentItem: Rectangle {

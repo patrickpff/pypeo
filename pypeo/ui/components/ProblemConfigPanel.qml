@@ -6,7 +6,7 @@ import "../Theme"
 
 Rectangle {
     id: problemConfigPanel
-    color: Theme.panelBackground
+    color: Theme.panel
 
     property var currentProblem: null
     

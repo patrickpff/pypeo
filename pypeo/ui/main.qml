@@ -51,7 +51,9 @@ ApplicationWindow {
                 AlgorithmList {
                     Layout.fillWidth: true
                     algorithms: window.algorithms
-                    onAlgorithmSelected: queue.addExecution(algorithm)
+                    onAlgorithmSelected: function (algorithm) {
+                        queue.addExecution(algorithm)
+                    }
                 }
 
                 Rectangle {

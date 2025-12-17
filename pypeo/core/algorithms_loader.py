@@ -48,7 +48,6 @@ def load_algorithm(name: str):
     module_path = f"pypeo.algorithms.{algo_info['module']}"
 
     try:
-        print (module_path)
         module = importlib.import_module(module_path)
     except ImportError as e:
         raise ImportError(f"Could not import module '{module_path}': {e}")
