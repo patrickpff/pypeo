@@ -1,8 +1,11 @@
+import os
+import sys
+
 from PySide6.QtGui import QGuiApplication
 from PySide6.QtQml import QQmlApplicationEngine
+
 from pypeo.ui.bridge import Bridge
-import sys
-import os
+
 
 def main():
     """Main entry point for the Pypeo GUI application."""
@@ -14,7 +17,7 @@ def main():
 
     bridge = Bridge()
     engine.rootContext().setContextProperty("bridge", bridge)
-    
+
     # Load the main QML file
     engine.load("pypeo/ui/main.qml")
 
@@ -23,6 +26,7 @@ def main():
         sys.exit(-1)
 
     sys.exit(app.exec())
+
 
 if __name__ == "__main__":
     main()

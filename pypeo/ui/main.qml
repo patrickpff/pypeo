@@ -66,7 +66,9 @@ ApplicationWindow {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     problems: window.problems
-                    onProblemSelected: problemConfigPanel.openProblem(problem)
+                    onProblemSelected: function (problem) {
+                        problemConfigPanel.openProblem(problem)
+                    }
                 }
             }
         }
@@ -115,7 +117,7 @@ ApplicationWindow {
 
             // Column 2 - Problem Config
             ProblemConfigPanel {
-                id: problemPanel
+                id: problemConfigPanel
                 Layout.fillHeight: true
                 Layout.minimumWidth: window.problemWidth
                 Layout.maximumWidth: window.problemWidth

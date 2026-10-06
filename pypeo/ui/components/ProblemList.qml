@@ -5,13 +5,11 @@ import QtQuick.Layouts 1.15
 import "../Theme"
 
 ColumnLayout {
-    id: problemList
-    spacing: 12
-    
+    id: root
+    spacing: Theme.spacingMD
     Layout.fillWidth: true
     Layout.fillHeight: true
-    anchors.margins: 16
-    
+
     property var problems: []
     signal problemSelected(var problem)
 
@@ -22,32 +20,43 @@ ColumnLayout {
         color: Theme.textPrimary
     }
 
-    Repeater {
-        model: problems
-        
-        delegate: Item {
+    Flickable {
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        clip: true
+
+        contentWidth: width
+        contentHeight: contentColumn.implicitHeight
+
+        ColumnLayout {
+            id: contentColumn
             width: parent.width
+            spacing: Theme.spacingMD
 
-            ColumnLayout {
-                width: parent.width
+            Repeater {
+                model: problems
 
-                // Suite title
-                Text {
-                    text: modelData.Suite
-                    font.bold: true
-                    color:Theme.textSecondary
-                    padding: Theme.paddingSM
-                }
+                delegate: ColumnLayout {
+                    Layout.fillWidth: true
+                    spacing: Theme.spacingSM
 
-                // Problems inside suite
-                Repeater {
-                    model: modelData.items
+                    // Suite title
+                    Text {
+                        text: modelData.suite
+                        font.bold: true
+                        color: Theme.textSecondary
+                        font.pointSize: Theme.fontSM
+                    }
 
-                    delegate: Button {
-                        text: modelData.name
-                        Layout.fillWidth: true
+                    Repeater {
+                        model: modelData.items
 
-                        onClicked: root.problemSelected(modelData)
+                        delegate: Button {
+                            Layout.fillWidth: true
+                            text: modelData.name
+
+                            onClicked: root.problemSelected(modelData)
+                        }
                     }
                 }
             }

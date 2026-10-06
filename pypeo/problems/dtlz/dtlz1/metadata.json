@@ -4,6 +4,21 @@
   "module": "dtlz.dtlz1.main",
   "description": "DTLZ1 multi-objective benchmark problem.",
 
+  "problem_type": "continuous",
+
+  "bounds": {
+    "lower": 0.0,
+    "upper": 1.0
+  },
+
+  "parameters": {
+    "k": {
+      "description": "Distance parameter for DTLZ problems",
+      "default": 5,
+      "fixed": true
+    }
+  },
+
   "configurable": {
     "n_objectives": {
       "label": "Number of objectives",
@@ -15,10 +30,10 @@
     "n_variables": {
       "label": "Number of variables",
       "type": "int",
-      "min": 3,
+      "min": 7,
       "max": 100,
       "default": 7,
-      "rule": "n_variables >= n_objectives"
+      "rule": "n_variables >= n_objectives + k - 1"
     }
   }
 }

@@ -10,20 +10,21 @@ def load_problem_list():
     Load all available problems grouped by test suite.
 
     Returns:
-        dict: {
-            suite_name: {
-                problem_name: problem_metadata
+        list: [
+            {
+                "suite": "DTLZ",
+                "items": [ problem_metadata, ... ]
             }
-        }
+        ]
     """
-    problems = {}
+    suites = []
 
     for suite_dir in PROBLEMS_PATH.iterdir():
         if not suite_dir.is_dir() or suite_dir.name.startswith("_"):
             continue
 
         suite_name = suite_dir.name
-        problems[suite_name] = {}
+        items = []
 
         for problem_dir in suite_dir.iterdir():
             if not problem_dir.is_dir() or problem_dir.name.startswith("_"):
@@ -40,20 +41,23 @@ def load_problem_list():
                 print(f"Warning: Invalid JSON in {metadata_file}")
                 continue
 
-            problem_name = info.get("name")
-            if not problem_name:
-                continue
-
-            # Normalization
+            # Normalize
             info["suite"] = suite_name
             info["problem"] = problem_dir.name
             info["module_path"] = (
                 f"pypeo.problems.{suite_name}.{problem_dir.name}.main"
             )
 
-            problems[suite_name][problem_name] = info
+            items.append(info)
 
-    return problems
+        if items:
+            suites.append({
+                "suite": suite_name,
+                "items": items
+            })
+
+    return suites
+
 
 
 def load_problem(name: str):
