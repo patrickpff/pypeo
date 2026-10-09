@@ -1,5 +1,6 @@
 import numpy as np
 
+
 class Individual:
     def __init__(self, x):
         self.x = np.array(x)

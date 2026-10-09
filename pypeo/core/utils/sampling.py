@@ -1,5 +1,7 @@
 import numpy as np
-from core.individual import Individual
+
+from pypeo.core.individual import Individual
+
 
 def uniform_random_sampling(problem, n, rng=None, xp=np):
     """
@@ -17,14 +19,16 @@ def uniform_random_sampling(problem, n, rng=None, xp=np):
     population = []
 
     for _ in range(n):
-        x = xp.array(rng.uniform(
-            low=problem.lower_bounds,
-            high=problem.upper_bounds,
-            size=problem.n_variables
-        ))
+        x = xp.array(
+            rng.uniform(
+                low=problem.lower_bounds,
+                high=problem.upper_bounds,
+                size=problem.n_variables,
+            )
+        )
 
         ind = Individual(x)
         ind.evaluate(problem)
         population.append(ind)
-    
+
     return population

@@ -12,5 +12,6 @@ def dominates(f_p, f_q):
     :return: True if p dominates q, False otherwise.
     :rtype: bool
     """
-    return all(fp <= fq for fp, fq in zip(f_p, f_q)) and \
-            any (fp < fq for fp, fq in zip (f_p, f_q))
+    return all(fp <= fq for fp, fq in zip(f_p, f_q)) and any(
+        fp < fq for fp, fq in zip(f_p, f_q)
+    )

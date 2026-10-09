@@ -1,9 +1,12 @@
 import random
-import nympy as np
+
+import numpy as np
+
 try:
     import cupy as cp
 except ImportError:
     cp = None
+
 
 def set_seed(seed, use_gpu=False):
     """
@@ -21,12 +24,15 @@ def set_seed(seed, use_gpu=False):
     if use_gpu and cp is not None:
         cp.random.seed(seed)
 
-def tournament_selection(population, k=2, key=lambda ind: (ind.rank, -ind.crowding_distance)):
+
+def tournament_selection(
+    population, k=2, key=lambda ind: (ind.rank, -ind.crowding_distance)
+):
     """
     Perform tournament selection on a population of individuals.
 
-    This method randomly selects `k` individuals from the population and returns the best 
-    one according to the provided `key` function. By default, the key prioritizes individuals 
+    This method randomly selects `k` individuals from the population and returns the best
+    one according to the provided `key` function. By default, the key prioritizes individuals
     with lower rank and higher crowding distance, as used in NSGA-II.
 
     :param population: List of individuals to participate in the tournament.
@@ -41,6 +47,7 @@ def tournament_selection(population, k=2, key=lambda ind: (ind.rank, -ind.crowdi
     """
     contestants = random.sample(population, k)
     return min(contestants, key=key)
+
 
 def random_choice(population):
     """

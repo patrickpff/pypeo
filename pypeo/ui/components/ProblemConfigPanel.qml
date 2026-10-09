@@ -6,140 +6,452 @@ import "../Theme"
 
 Rectangle {
     id: problemConfigPanel
+
     color: Theme.panel
     radius: Theme.radiusLG
     border.color: Theme.border
 
-    // =========================
-    // STATE
-    // =========================
-    property var currentProblem: null
-    property var problemParams: ({})
+    // =====================================================
+    // SIGNALS
+    // =====================================================
 
-    function openProblem(problem) {
-        currentProblem = problem
-        problemParams = {}
+    // Emitted whenever the configured problem list changes.
+    signal problemsChanged(var problems)
 
-        if (problem && problem.configurable) {
-            for (let key in problem.configurable) {
-                problemParams[key] = problem.configurable[key].default
-            }
-        }
+    // =====================================================
+    // DATA
+    // =====================================================
+
+    ListModel {
+        id: problemsModel
     }
 
-    // =========================
-    // LAYOUT
-    // =========================
-    ColumnLayout {
-        anchors.fill: parent
-        anchors.margins: Theme.spacingLG
-        spacing: Theme.spacingMD
+    // =====================================================
+    // PUBLIC API
+    // =====================================================
 
-        // =========================
-        // EMPTY STATE
-        // =========================
-        Item {
-            visible: problemConfigPanel.currentProblem === null
-            Layout.fillWidth: true
-            Layout.fillHeight: true
+    /*
+     * Add a problem to the execution configuration.
+     *
+     * A problem can only be added once.
+     */
+    function openProblem(problem) {
+        if (!problem)
+            return
 
-            Text {
-                anchors.centerIn: parent
-                text: "Select a problem from the sidebar"
-                color: Theme.textMuted
-                font.pointSize: Theme.fontXS
+        // ---------------------------------------------
+        // Avoid duplicates
+        // ---------------------------------------------
+
+        for (let i = 0; i < problemsModel.count; i++) {
+            let item = problemsModel.get(i)
+
+            if (!item.problem)
+                continue
+
+            if (item.problem.name === problem.name &&
+                item.problem.suite === problem.suite) {
+                return
             }
         }
 
-        // =========================
-        // CONTENT
-        // =========================
-        Item {
-            visible: problemConfigPanel.currentProblem !== null
-            Layout.fillWidth: true
+        // ---------------------------------------------
+        // Create default parameters
+        // ---------------------------------------------
+
+        let params = {}
+
+        if (problem.configurable) {
+            for (let key in problem.configurable) {
+                params[key] = problem.configurable[key].default
+            }
+        }
+
+        // ---------------------------------------------
+        // Add to model
+        // ---------------------------------------------
+
+        problemsModel.append({
+            problem: problem,
+            params: params
+        })
+
+        notifyProblemsChanged()
+    }
+
+    /*
+     * Remove one problem from the configuration.
+     */
+    function removeProblem(index) {
+        if (index < 0 || index >= problemsModel.count)
+            return
+
+        problemsModel.remove(index)
+
+        notifyProblemsChanged()
+    }
+
+    /*
+     * Remove all configured problems.
+     */
+    function clearProblems() {
+        problemsModel.clear()
+
+        notifyProblemsChanged()
+    }
+
+    /*
+     * Return all configured problems in a format suitable
+     * for sending to the Python backend.
+     *
+     * Example:
+     *
+     * [
+     *     {
+     *         name: "DTLZ1",
+     *         suite: "dtlz",
+     *         module: "dtlz.dtlz1.main",
+     *         params: {
+     *             n_objectives: 3,
+     *             n_variables: 7
+     *         }
+     *     }
+     * ]
+     */
+    function getConfiguredProblems() {
+        let result = []
+
+        for (let i = 0; i < problemsModel.count; i++) {
+            let item = problemsModel.get(i)
+
+            if (!item.problem)
+                continue
+
+            result.push({
+                name: item.problem.name,
+                suite: item.problem.suite,
+                module: item.problem.module,
+                module_path: item.problem.module_path || "",
+                params: item.params
+            })
+        }
+
+        return result
+    }
+
+    /*
+     * Notify whoever is interested that the problem
+     * configuration has changed.
+     */
+    function notifyProblemsChanged() {
+        problemsChanged(getConfiguredProblems())
+    }
+
+    // =====================================================
+    // CONTENT
+    // =====================================================
+
+    ListView {
+        id: problemListView
+
+        anchors.fill: parent
+        anchors.margins: Theme.spacingLG
+
+        clip: true
+
+        model: problemsModel
+
+        spacing: Theme.spacingMD
+
+        // =================================================
+        // SCROLLBAR
+        // =================================================
+
+        ScrollBar.vertical: ScrollBar {
+            id: vbar
+
+            policy: ScrollBar.AsNeeded
+            implicitWidth: 6
+
+            contentItem: Rectangle {
+                radius: 6
+
+                color: vbar.hovered || vbar.pressed
+                    ? "#555"
+                    : "#999"
+
+                opacity: 0.6
+            }
+
+            background: Rectangle {
+                color: "transparent"
+            }
+        }
+
+        // =================================================
+        // EMPTY STATE
+        // =================================================
+
+        Text {
+            anchors.centerIn: parent
+
+            visible: problemsModel.count === 0
+
+            text: "Select a problem from the sidebar"
+
+            color: Theme.textMuted
+            font.pointSize: Theme.fontXS
+        }
+
+        // =================================================
+        // PROBLEM CARD
+        // =================================================
+
+        delegate: Rectangle {
+            width: problemListView.width
+
+            height: cardColumn.implicitHeight + 28
+
+            radius: Theme.radiusLG
+
+            color: Theme.panel
+
+            border.color: Theme.border
+
+            property var problemData: model.problem
+            property var paramsData: model.params
 
             ColumnLayout {
-                width: parent.width
+                id: cardColumn
+
+                x: 14
+                y: 14
+
+                width: parent.width - 28
+
                 spacing: Theme.spacingMD
 
+                // =========================================
                 // HEADER
-                Text {
-                    text: problemConfigPanel.currentProblem.name
-                    font.bold: true
-                    font.pointSize: Theme.fontLG
-                    color: Theme.textPrimary
+                // =========================================
+
+                RowLayout {
+                    Layout.fillWidth: true
+
+                    Text {
+                        text: problemData && problemData.name
+                            ? problemData.name
+                            : ""
+
+                        font.bold: true
+                        font.pointSize: Theme.fontLG
+
+                        color: Theme.textPrimary
+
+                        Layout.fillWidth: true
+
+                        elide: Text.ElideRight
+                    }
+
+                    ToolButton {
+                        text: "✖"
+
+                        onClicked: {
+                            problemConfigPanel.removeProblem(index)
+                        }
+
+                        contentItem: Text {
+                            text: parent.text
+
+                            color: parent.hovered
+                                ? Theme.danger
+                                : Theme.disabledText
+
+                            font.bold: true
+                        }
+
+                        background: Rectangle {
+                            color: "transparent"
+                        }
+
+                        ToolTip.visible: hovered
+                        ToolTip.text: "Remove problem"
+                    }
                 }
 
-                Text {
-                    text: problemConfigPanel.currentProblem.description || ""
-                    wrapMode: Text.WordWrap
-                    color: Theme.textSecondary
-                    font.pointSize: Theme.fontSM
-                }
+                // =========================================
+                // DIVIDER
+                // =========================================
 
                 Rectangle {
                     Layout.fillWidth: true
+
                     height: 1
+
                     color: Theme.divider
                 }
 
-                // FIELDS
+                // =========================================
+                // DESCRIPTION
+                // =========================================
+
+                Text {
+                    Layout.fillWidth: true
+
+                    text: problemData && problemData.description
+                        ? problemData.description
+                        : ""
+
+                    wrapMode: Text.WordWrap
+
+                    color: Theme.textSecondary
+
+                    font.pointSize: Theme.fontSM
+                }
+
+                // =========================================
+                // CONFIGURATION
+                // =========================================
+
                 Repeater {
-                    model: problemConfigPanel.currentProblem.configurable
-                        ? Object.keys(problemConfigPanel.currentProblem.configurable)
+                    model: problemData && problemData.configurable
+                        ? Object.keys(problemData.configurable)
                         : []
 
                     delegate: ColumnLayout {
                         Layout.fillWidth: true
+
                         spacing: 4
 
                         property string key: modelData
-                        property var spec: problemConfigPanel.currentProblem.configurable[key]
+
+                        property var spec:
+                            problemData.configurable[key]
+
+                        // ---------------------------------
+                        // LABEL
+                        // ---------------------------------
 
                         Text {
+                            Layout.fillWidth: true
+
                             text: spec.label || key
+
                             color: Theme.textSecondary
+
                             font.pointSize: Theme.fontSM
                         }
 
+                        // ---------------------------------
+                        // FIELD
+                        // ---------------------------------
+
                         Loader {
                             Layout.fillWidth: true
+
                             sourceComponent: {
-                                if (spec.type === "int")   return intField
-                                if (spec.type === "float") return floatField
-                                if (spec.type === "bool")  return boolField
+                                if (spec.type === "int")
+                                    return intField
+
+                                if (spec.type === "float")
+                                    return floatField
+
+                                if (spec.type === "bool")
+                                    return boolField
+
                                 return null
                             }
                         }
 
+                        // =================================
+                        // INTEGER
+                        // =================================
+
                         Component {
                             id: intField
+
                             SpinBox {
+                                Layout.fillWidth: true
+
                                 from: spec.min ?? 0
+
                                 to: spec.max ?? 100000
-                                value: problemConfigPanel.problemParams[key]
+
+                                value: paramsData[key]
+
                                 editable: true
-                                onValueChanged: problemConfigPanel.problemParams[key] = value
+
+                                onValueChanged: {
+                                    paramsData[key] = value
+                                    problemConfigPanel.notifyProblemsChanged()
+                                }
                             }
                         }
+
+                        // =================================
+                        // FLOAT
+                        // =================================
 
                         Component {
                             id: floatField
+
                             SpinBox {
-                                from: spec.min ?? 0.0
-                                to: spec.max ?? 1.0
-                                stepSize: 1
-                                value: problemConfigPanel.problemParams[key]
+                                Layout.fillWidth: true
+
+                                // Internally store the value
+                                // multiplied by 100 so that
+                                // SpinBox can work with integers.
+                                from: Math.round(
+                                    (spec.min ?? 0) * 100
+                                )
+
+                                to: Math.round(
+                                    (spec.max ?? 1) * 100
+                                )
+
+                                value: Math.round(
+                                    (paramsData[key] ?? 0) * 100
+                                )
+
                                 editable: true
-                                onValueChanged: problemConfigPanel.problemParams[key] = value
+
+                                onValueChanged: {
+                                    paramsData[key] = value / 100
+
+                                    problemConfigPanel
+                                        .notifyProblemsChanged()
+                                }
+
+                                textFromValue: function(value, locale) {
+                                    return Number(
+                                        value / 100
+                                    ).toFixed(2)
+                                }
+
+                                valueFromText: function(text, locale) {
+                                    return Math.round(
+                                        Number(text) * 100
+                                    )
+                                }
                             }
                         }
 
+                        // =================================
+                        // BOOLEAN
+                        // =================================
+
                         Component {
                             id: boolField
+
                             CheckBox {
-                                checked: problemConfigPanel.problemParams[key] === true
-                                onToggled: problemConfigPanel.problemParams[key] = checked
+                                checked: paramsData[key] === true
+
+                                onToggled: {
+                                    paramsData[key] = checked
+
+                                    problemConfigPanel
+                                        .notifyProblemsChanged()
+                                }
                             }
                         }
                     }

@@ -1,5 +1,6 @@
 from pypeo.core.utils.dominance import dominates
 
+
 def fast_non_dominated_sort(population):
     """
     Perform fast non-dominated sorting on a population.
@@ -17,32 +18,33 @@ def fast_non_dominated_sort(population):
     :return: List of Pareto fronts, where each front is a list of individuals.
     :rtype: list[list]
     """
-    fronts =[[]]
+    fronts = [[]]
 
     for p in population:
         p.domination_count = 0
         p.dominated_solutions = []
 
         for q in population:
-            if dominates(p, q):
+            if dominates(p.f, q.f):
                 p.dominated_solutions.append(q)
-            elif dominates(q, p):
+            elif dominates(q.f, p.f):
                 p.domination_count += 1
-        
+
         if p.domination_count == 0:
             p.rank = 0
             fronts[0].append(p)
-    
+
     i = 0
     while fronts[i]:
         next_front = []
+
         for p in fronts[i]:
-            for p in p.dominated_solutions:
+            for q in p.dominated_solutions:
                 q.domination_count -= 1
                 if q.domination_count == 0:
                     q.rank = i + 1
-                    next_front .append(q)
+                    next_front.append(q)
         i += 1
         fronts.append(next_front)
-    
+
     return fronts[:-1]

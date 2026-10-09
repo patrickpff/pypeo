@@ -1,6 +1,7 @@
 import importlib
 import traceback
 
+
 class Executor:
     def __init__(self):
         self.running = False
@@ -8,11 +9,11 @@ class Executor:
     def run(self, algorithm, problem=None, params=None, callback=None):
         """
         Execyte a single algorithm
-        
+
         :param algorithm: dict with algorithm metadata
         :param problem: dict or object
         :param params: dict
-        :param callback: 
+        :param callback:
         """
 
         try:
@@ -25,24 +26,17 @@ class Executor:
                 raise AttributeError(
                     f"Algorithm '{algorithm['name']}' has no run() function"
                 )
-            
+
             print(f"[Executor] Running {algorithm['name']}")
 
-            result = module.run(
-                problem=problem,
-                params=params,
-                callback=callback
-            )
+            result = module.run(problem=problem, params=params, callback=callback)
 
             print(f"[Executor] Finished {algorithm['name']}")
             return result
         except Exception as e:
             print(f"[Executor] Error running {algorithm['name']}")
             traceback.print_exc()
-            return {
-                "status": "error",
-                "message": str(e)
-            }
+            return {"status": "error", "message": str(e)}
         finally:
             self.running = False
 
@@ -59,5 +53,5 @@ class Executor:
 
         if "module" not in algorithm:
             raise ValueError("Algorithm metadata must define 'module'")
-        
+
         return f"pypeo.algorithms.{algorithm['module']}.main"
